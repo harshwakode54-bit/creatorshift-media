@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101828" />
+    <meta
+      name="description"
+      content="CreatorShiftMedia helps creators under 100K turn what they know into digital products they can sell — no upfront cost, 70/30 on sales. Simple websites and lead capture for businesses."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="CreatorShiftMedia — Turn attention into income"
+    />
+    <meta
+      property="og:description"
+      content="Digital products for small creators. Websites and lead capture for businesses. No upfront cost for creators."
+    />
+    <meta property="og:image" content="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <title>CreatorShiftMedia — Turn attention into income</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "CreatorShiftMedia",
+        "description": "Digital product creation and selling setup for creators under 100K, plus simple websites and lead capture for businesses.",
+        "email": "harshwakode54@gmail.com",
+        "telephone": "+91-96995-53145",
+        "priceRange": "$$",
+        "areaServed": "Worldwide",
+        "sameAs": [
+          "https://www.instagram.com/creator_shift_media",
+          "https://youtube.com/@creator-harsh-t2w"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+
+    <!-- Netlify Forms: the static version helps Netlify detect the form.
+         The React form on /contact posts to this same form name. -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="contact" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="tel" name="phone" />
+      <select name="audience">
+        <option value="creator">Creator (under 100K)</option>
+        <option value="business">Business</option>
+        <option value="other">Something else</option>
+      </select>
+      <textarea name="message"></textarea>
+      <input name="bot-field" />
+    </form>
+  </body>
+</html>

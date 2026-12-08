@@ -48,11 +48,15 @@ Leave any field as `''` and that button or link hides itself automatically — n
 All services, values, process and FAQ content lives in `src/lib/site.ts`.
 Edit the text there; the pages update themselves.
 
-### Logo
+### Logo and social preview
 
 The brand is a plain text wordmark — `CreatorShiftMedia`, with “Shift” in coral.
 It lives in `src/components/brand/logo.tsx`; `public/logo.svg` is the favicon.
 Edit the colours there to change it everywhere at once.
+
+`public/og.png` is the 1200×630 link-preview card used by WhatsApp, Instagram,
+iMessage, Slack, X and Facebook. The matching tags (absolute URLs) are in the
+`<head>` of `index.html`. Replace `og.png` with any 1200×630 image to update it.
 
 ## Deploying
 

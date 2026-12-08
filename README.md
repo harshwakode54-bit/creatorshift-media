@@ -1,6 +1,8 @@
-# CreatorShift Media — website
+# CreatorShiftMedia — website
 
-A fast, animated marketing site for CreatorShift Media: strategy, brand, websites and content systems for micro-creators and local businesses.
+**Live:** https://creatorshiftmedia.netlify.app
+
+A fast, animated marketing site for CreatorShiftMedia: digital products for creators under 100K, and simple websites with lead capture for businesses.
 
 Built with **Vite + React 19 + TypeScript + Tailwind CSS v4 + shadcn/ui + Framer Motion**.
 
@@ -18,66 +20,65 @@ npm run build     # type-check + production build into dist/
 npm run preview   # preview the production build
 ```
 
-## Before you publish — 3 edits
+## Editing content
 
-### 1. Your contact details
+### Contact details
 
-Open `src/lib/site.ts` and fill in the `contact` object at the top:
+Everything lives in the `contact` object at the top of `src/lib/site.ts`:
 
 ```ts
 const contact = {
   email: 'harshwakode54@gmail.com',
   phoneDisplay: '+91 96995 53145',
   phoneHref: 'tel:+919699553145',
-  whatsappHref:
-    "https://wa.me/919699553145?text=Hi%20CreatorShift%2C%20I%27d%20like%20to%20talk%20about%20my%20business.",
-  bookingHref: '/contact#book',
+  whatsappHref: 'https://wa.me/919699553145?text=…',
+  bookingHref: 'https://calendly.com/upridgedigital/…',
   instagram: 'https://www.instagram.com/creator_shift_media',
-  youtube: '',
+  youtube: 'https://youtube.com/@creator-harsh-t2w',
   linkedin: '',
-  location: 'Remote-first · Working with creators and local businesses',
+  hours: 'Mon–Sat · 10 AM – 7 PM IST',
+  location: 'Remote · India and international',
 }
 ```
 
-Leave a field as `''` and that button/link is hidden automatically — nothing breaks.
-Once you add WhatsApp and phone, they appear on the contact page, in the footer, and the WhatsApp button shows up in the closing CTA.
+Leave any field as `''` and that button or link hides itself automatically — nothing breaks.
 
-`bookingHref` currently points at the enquiry form (`/contact#book`). If you later get a
-Cal.com or Calendly link, replace it and update the "Book a call" links (search for
-`/contact#book` across `src/`).
+### Business copy
 
-### 2. The business copy
-
-All services, packages, values, process and FAQ content lives in `src/lib/site.ts`.
+All services, values, process and FAQ content lives in `src/lib/site.ts`.
 Edit the text there; the pages update themselves.
 
-### 3. Your logo
+### Logo
 
-The mark is `src/components/brand/logo.tsx` (inline SVG) and `public/logo.svg` (favicon).
-Replace both with your own logo, or keep the current one: three rising bars for content,
-reach and revenue, with the final bar in coral for the shift.
+The brand is a plain text wordmark — `CreatorShiftMedia`, with “Shift” in coral.
+It lives in `src/components/brand/logo.tsx`; `public/logo.svg` is the favicon.
+Edit the colours there to change it everywhere at once.
 
-## Deploy to Netlify
+## Deploying
 
-**Option A — drag and drop**
+This site deploys automatically from GitHub:
 
-```bash
-npm run build
-```
+- Repo: <https://github.com/harshwakode54-bit/creatorshift-media>
+- Netlify project: `creatorshiftmedia` → <https://creatorshiftmedia.netlify.app>
+- Every push to `main` triggers a build and production deploy.
 
-Drop the `dist` folder onto <https://app.netlify.com/drop>. Done.
-
-**Option B — Git**
-
-Push the repo to GitHub, then "Add new site → Import an existing project" in Netlify.
-`netlify.toml` already sets:
+`netlify.toml` sets:
 
 - build command: `npm run build`
 - publish directory: `dist`
 - SPA redirect so `/services`, `/about`, `/contact` work on refresh
 
-Rename the site under **Site configuration → Change site name** to get a cleaner
-`your-name.netlify.app` URL. There is no watermark on the page.
+To ship a change, commit and push:
+
+```bash
+git add .
+git commit -m "What changed"
+git push
+```
+
+Netlify builds it in about a minute. Watch the deploy under **Deploys** in the
+Netlify dashboard. Manual fallback: drag the built `dist` folder onto
+<https://app.netlify.com/drop>.
 
 ## Contact form
 
@@ -86,7 +87,7 @@ on Netlify — no backend needed. The static copy of the form lives in `index.ht
 Netlify detects it at deploy time.
 
 - Submissions appear in **Netlify → Forms**.
-- Add email notifications under **Forms → Settings → Form notifications**.
+- Email notifications go to `harshwakode54@gmail.com` on every new submission.
 - On localhost the form simulates a successful send so you can test the flow.
 
 ## Structure

@@ -136,6 +136,12 @@ weeks to months on a four-page site.
 If the domain ever changes, add the new property, verify it, submit the new sitemap and
 update `public/sitemap.xml`, `public/robots.txt` and the absolute URLs in `index.html`.
 
+The `<head>` also carries JSON-LD structured data — an `Organization` with the founder,
+contact details, `sameAs` links to Instagram and YouTube, a `WebSite` node and the
+founder `Person`. This is what tells Google that the site, the Instagram account and the
+YouTube channel are the same brand. Keep the `sameAs` URLs current if a profile changes.
+
+
 
 ## Security
 

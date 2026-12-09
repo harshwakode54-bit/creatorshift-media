@@ -55,16 +55,70 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "CreatorShiftMedia",
-        "description": "Digital product creation and selling setup for creators under 100K, plus simple websites and lead capture for businesses.",
-        "email": "harshwakode54@gmail.com",
-        "telephone": "+91-96995-53145",
-        "priceRange": "$$",
-        "areaServed": "Worldwide",
-        "sameAs": [
-          "https://www.instagram.com/creator_shift_media",
-          "https://youtube.com/@creator-harsh-t2w"
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://creatorshiftmedia.netlify.app/#organization",
+            "name": "CreatorShiftMedia",
+            "alternateName": "CreatorShift Media",
+            "url": "https://creatorshiftmedia.netlify.app/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://creatorshiftmedia.netlify.app/og.png",
+              "width": 1200,
+              "height": 630
+            },
+            "image": "https://creatorshiftmedia.netlify.app/og.png",
+            "description": "CreatorShiftMedia helps creators under 100K turn what they know into digital products they can sell, with no upfront cost and a 70/30 split on sales. It also builds simple, professional websites with lead capture for businesses.",
+            "email": "harshwakode54@gmail.com",
+            "telephone": "+91-96995-53145",
+            "foundingDate": "2025-12",
+            "founder": {
+              "@id": "https://creatorshiftmedia.netlify.app/#harsh"
+            },
+            "areaServed": "Worldwide",
+            "knowsAbout": [
+              "Digital product creation",
+              "Selling digital products",
+              "Product launch planning",
+              "Website design for small businesses",
+              "Lead capture"
+            ],
+            "sameAs": [
+              "https://www.instagram.com/creator_shift_media",
+              "https://youtube.com/@creator-harsh-t2w"
+            ],
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "contactType": "sales",
+                "email": "harshwakode54@gmail.com",
+                "telephone": "+91-96995-53145",
+                "availableLanguage": ["en", "hi"],
+                "areaServed": "Worldwide"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://creatorshiftmedia.netlify.app/#website",
+            "url": "https://creatorshiftmedia.netlify.app/",
+            "name": "CreatorShiftMedia",
+            "publisher": {
+              "@id": "https://creatorshiftmedia.netlify.app/#organization"
+            },
+            "inLanguage": "en"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://creatorshiftmedia.netlify.app/#harsh",
+            "name": "Harsh Wakode",
+            "jobTitle": "Founder",
+            "url": "https://creatorshiftmedia.netlify.app/about",
+            "worksFor": {
+              "@id": "https://creatorshiftmedia.netlify.app/#organization"
+            }
+          }
         ]
       }
     </script>

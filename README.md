@@ -94,6 +94,36 @@ Netlify detects it at deploy time.
 - Email notifications go to `harshwakode54@gmail.com` on every new submission.
 - On localhost the form simulates a successful send so you can test the flow.
 
+## Knowing what is happening
+
+| Question | Where to look |
+| --- | --- |
+| How many people visited? | Netlify → **Analytics & metrics → Web analytics** (server-side, cookie-free, no script tag needed) |
+| Where did they come from? | Same page → **Top sources** and **Top locations** |
+| Did anyone contact me? | Netlify → **Forms**, plus the email notification in your inbox |
+| Did the site break? | Netlify → **Deploys** (check the latest is "Published") and **Forms** (submissions still arriving) |
+| Is the site up right now? | `https://creatorshiftmedia.netlify.app` in any browser, or add a free uptime monitor (UptimeRobot / Better Stack) |
+
+Web Analytics counts pageviews and unique visitors per day, top pages, referrers and
+countries. It keeps a rolling history, so check it weekly rather than hourly.
+
+## Security
+
+`netlify.toml` and `public/_headers` set the same headers on every response:
+
+- `Content-Security-Policy` — only this site's own JS, styles, fonts and images may load
+- `X-Frame-Options: DENY` — the site cannot be embedded in someone else's frame
+- `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`
+- Hashed `/assets/*` files cached for a year; HTML is always revalidated
+
+HTTPS is automatic. There are no cookies, no third-party trackers and no user accounts,
+so there is nothing to consent to and nothing to leak. Payments are never taken on the
+site. Form spam is filtered by Netlify's honeypot field.
+
+If you ever change the fonts or add an embed (YouTube, Calendly inline, a chat widget),
+update the CSP line in both files or the browser will block it.
+
+
 ## Structure
 
 ```
@@ -107,7 +137,7 @@ src/
     site-header.tsx          sticky nav with animated pill + mobile menu
     site-footer.tsx
   lib/site.ts                ALL content and contact config
-  pages/                     home, services, about, contact
+  pages/                     home, services, about, contact, not-found
   index.css                  design tokens, fonts, keyframes
 ```
 

@@ -6,19 +6,37 @@ import HomePage from '@/pages/home'
 import ServicesPage from '@/pages/services'
 import AboutPage from '@/pages/about'
 import ContactPage from '@/pages/contact'
+import NotFoundPage from '@/pages/not-found'
 
 const pageTitles: Record<string, string> = {
   '/': 'CreatorShiftMedia — Turn attention into income',
   '/services': 'Services — CreatorShiftMedia',
   '/about': 'About Harsh — CreatorShiftMedia',
   '/contact': 'Contact — CreatorShiftMedia',
+  '/404': 'Page not found — CreatorShiftMedia',
 }
 
 function RouteEffects() {
   const { pathname, hash } = useLocation()
 
   useEffect(() => {
-    document.title = pageTitles[pathname] ?? pageTitles['/']
+    const known = pathname in pageTitles
+    document.title = known ? pageTitles[pathname] : pageTitles['/404']
+    if (!known) return
+
+    const url = `https://creatorshiftmedia.netlify.app${pathname === '/' ? '/' : pathname}`
+    const setMeta = (selector: string, attr: 'href' | 'content', value: string) => {
+      let el = document.head.querySelector(selector)
+      if (!el) {
+        el = document.createElement(selector.startsWith('link') ? 'link' : 'meta')
+        if (selector.includes('rel=')) el.setAttribute('rel', 'canonical')
+        else if (selector.includes('property=')) el.setAttribute('property', 'og:url')
+        document.head.appendChild(el)
+      }
+      el.setAttribute(attr, value)
+    }
+    setMeta('link[rel="canonical"]', 'href', url)
+    setMeta('meta[property="og:url"]', 'content', url)
   }, [pathname])
 
   useEffect(() => {
@@ -57,7 +75,7 @@ export default function App() {
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="*" element={<HomePage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
       <SiteFooter />

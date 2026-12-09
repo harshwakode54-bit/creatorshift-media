@@ -107,6 +107,36 @@ Netlify detects it at deploy time.
 Web Analytics counts pageviews and unique visitors per day, top pages, referrers and
 countries. It keeps a rolling history, so check it weekly rather than hourly.
 
+## Google Search Console
+
+The site is verified in Search Console as a **URL prefix** property:
+
+- Property: `https://creatorshiftmedia.netlify.app/`
+- Account: `harshwakode54@gmail.com`
+- Verified with the HTML file `public/google7d86ac2093a445b4.html`
+- Sitemap `https://creatorshiftmedia.netlify.app/sitemap.xml` submitted (4 pages)
+
+**Do not delete `public/google7d86ac2093a445b4.html`.** Removing it loses verification
+and with it access to all Search data. It is a one-line file; it costs nothing to keep.
+
+Where to look: <https://search.google.com/search-console>
+
+| Report | What it tells you |
+| --- | --- |
+| Performance | Queries people used, impressions, clicks, average position |
+| Page indexing | Which URLs Google has indexed, and why others were excluded |
+| Sitemaps | Whether Google read the sitemap (should say *Success*, 4 discovered pages) |
+| Core Web Vitals | Real-user speed data from Chrome |
+| URL inspection | Inspect any URL and request indexing |
+
+Search data appears 1–3 days after verification and builds from there. Brand searches
+for "CreatorShiftMedia" will show the site once it is indexed; non-brand searches take
+weeks to months on a four-page site.
+
+If the domain ever changes, add the new property, verify it, submit the new sitemap and
+update `public/sitemap.xml`, `public/robots.txt` and the absolute URLs in `index.html`.
+
+
 ## Security
 
 `netlify.toml` and `public/_headers` set the same headers on every response:

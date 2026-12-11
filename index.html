@@ -122,6 +122,13 @@
         ]
       }
     </script>
+    <!-- Google Analytics 4. The config lives in /gtag-init.js because the
+         Content-Security-Policy blocks inline scripts. -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-TJGFQQBMGH"
+    ></script>
+    <script defer src="/gtag-init.js"></script>
   </head>
   <body>
     <div id="root"></div>
